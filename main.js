@@ -40,23 +40,24 @@ function menu() {
                 break;
 
             case "3":
-                let lista = pl.getPlaylist();
+    let lista = pl.getPlaylist();
 
-                if (lista.length === 0) {
-                    console.log("Playlist vuota");
-                } else {
-                    for (let i = 0; i < lista.length; i++) {
-                        let b = lista[i];
-                        console.log(
-                            (i + 1) + ". [" + b.id + "] " +
-                            b.titolo + " - " +
-                            b.artista + " (" +
-                            b.durata + "s) " +
-                            (b.preferito ? "⭐" : "")
-                        );
-                    }
-                }
-                break;
+    if (lista.length === 0) {
+        console.log("Playlist vuota");
+    } else {
+        for (let i = 0; i < lista.length; i++) {
+            let b = lista[i];
+
+            console.log("\nBrano " + (i + 1));
+            console.log("ID: " + b.id);
+            console.log("Titolo: " + b.titolo);
+            console.log("Artista: " + b.artista);
+            console.log("Durata: " + b.durata + " secondi");
+            console.log("Preferito: " + (b.preferito ? "Sì ⭐" : "No"));
+            console.log("----------------------");
+        }
+    }
+    break;
 
             case "4":
                 let idPref = parseInt(prompt("ID: "));
